@@ -113,6 +113,29 @@ select{min-height:46px;padding:8px 12px;border-radius:12px;border:2px solid var(
 .parts{display:grid;grid-template-columns:repeat(auto-fit,minmax(8em,1fr));gap:8px;margin:14px 0 0}
 .parts div{border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;display:flex;justify-content:space-between;gap:8px}
 .parts strong{font-variant-numeric:tabular-nums;white-space:nowrap}
+.sub{max-width:36em}
+.side{display:flex;flex-direction:column;align-items:flex-end}
+.who{margin:6px 0 0;text-align:right}
+.who .lnk{margin:0;padding:0 2px}
+.mode.star{border-color:var(--red);color:var(--red)}
+.mode.star[aria-pressed=true]{background:var(--red);border-color:var(--red);color:var(--bg)}
+.intro{background:var(--tint);border-radius:12px;padding:12px 14px;margin:0 0 16px;font-size:15px}
+#pn{flex:1 1 220px;min-height:48px;padding:10px 14px;border-radius:12px;border:2px solid var(--line);background:var(--card);font:inherit;font-size:16px;color:var(--ink)}
+#pn:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:12px;margin:6px 0 18px}
+.kpis div{border:2px solid var(--line);border-radius:14px;padding:14px 16px;display:grid;gap:2px}
+.kpis strong{font-size:clamp(30px,5vw,44px);font-stretch:112%;color:var(--red);line-height:1.05;font-variant-numeric:tabular-nums}
+.kpis em{font-style:normal;color:var(--soft);font-size:14px}
+.cats{display:grid;gap:8px}
+.crow{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 3.5em auto;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.cn{display:grid}
+.cn .note{font-size:13px}
+.bar{height:12px;border-radius:99px;background:var(--tint);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;background:var(--soft)}
+.crow.bad .bar i{background:var(--red)}.crow.good .bar i{background:var(--ok)}.crow.mid .bar i{background:#d9922b}
+.pc{text-align:right;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.crow .drill{min-height:40px;padding:6px 12px;font-size:14px}
+@media(max-width:600px){.side{align-items:flex-start}.crow{grid-template-columns:minmax(0,1fr) auto auto;row-gap:6px}.crow .bar{grid-column:1/-1;grid-row:2}.who{text-align:left}}
 .lnk{display:inline-block;margin:-6px 0 12px;padding:6px 0;background:none;border:0;color:var(--red);font:inherit;font-size:14px;font-weight:600;text-decoration:underline;cursor:pointer}
 .big{font-size:clamp(48px,9vw,88px);font-weight:800;font-stretch:118%;line-height:1;color:var(--red)}
 .rev{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:8px}
@@ -144,16 +167,17 @@ code{font:inherit;font-weight:700;color:var(--red)}
 <header class="band"><div class="wrap">
   <div class="top">
     <div><h1>Prépa TOEIC</h1><p class="note sub" style="margin:6px 0 0"><span id="bank">1 200</span> questions sur toutes les parties du test, traduites et expliquées, avec un lexique, les règles et un plan jusqu'à vendredi.</p></div>
-    <div class="count"><b id="jx">J-3</b><span id="jt">avant le TOEIC, vendredi 4&nbsp;décembre</span></div>
+    <div class="side"><div class="count"><b id="jx">J-3</b><span id="jt">avant le TOEIC, vendredi 4&nbsp;décembre</span></div><p class="note who" id="who"></p></div>
   </div>
   <nav aria-label="Sections">
-    <a href="#entrainement">Entraînement</a><a href="#regles">Règles du test</a><a href="#strategies">Stratégies</a><a href="#fiches">Fiches grammaire</a><a href="#lexique">Lexique FR</a><a href="#plan">Plan 4 jours</a>
+    <a href="#entrainement">Entraînement</a><a href="#analyse">Mon analyse</a><a href="#regles">Règles du test</a><a href="#strategies">Stratégies</a><a href="#fiches">Fiches grammaire</a><a href="#lexique">Lexique FR</a><a href="#plan">Plan 4 jours</a>
   </nav>
 </div></header>
 
 <main>
 <section class="view band" id="v-entrainement"><div class="wrap">
   <div class="modes" role="group" aria-label="Mode d'entraînement">
+    <button class="mode star" data-m="a">Mon programme perso</button>
     <button class="mode" data-m="g">Grammaire</button>
     <button class="mode" data-m="v">Vocabulaire du PDF</button>
     <button class="mode" data-m="l">Écoute Part 2</button>
@@ -183,6 +207,8 @@ code{font:inherit;font-weight:700;color:var(--red)}
     </aside>
   </div>
 </div></section>
+
+<section class="view band" id="v-analyse"><div class="wrap" id="ana"></div></section>
 
 <section class="view band" id="v-regles"><div class="wrap">
   <h2>Comment marche le TOEIC Listening &amp; Reading</h2>
@@ -330,8 +356,8 @@ const FICHES=[
 
 const DAYS=[
 ["2026-12-01","Mardi",["Lis <a href='#regles'>Règles du test</a> et <a href='#strategies'>Stratégies</a> (20 min).","Fais les 40 questions de Grammaire express. Lis bien chaque explication.","Relis les fiches des catégories où tu t'es trompé."]],
-["2026-12-02","Mercredi",["Deux séries de Grammaire, puis Mes erreurs jusqu'à ce que la liste soit vide.","Écoute Part 2 et Écoute Parts 3-4 : lis les questions avant d'écouter, puis vérifie avec le texte traduit.","Textes Part 6 et Lecture Part 7 : une série de chaque.","Le soir : 20 min d'anglais (podcast ou série en VO avec sous-titres anglais)."]],
-["2026-12-03","Jeudi",["Un Mini-TOEIC complet, puis un Examen blanc Part 5 chronométré (10 min).","Mes erreurs, puis relecture rapide des 8 fiches et du Lexique.","Prépare convocation + pièce d'identité. Couche-toi tôt : le sommeil rapporte plus que 2 h de révision en plus."]],
+["2026-12-02","Mercredi",["Mon programme perso : fais le test de positionnement, puis 2 séries. Regarde Mon analyse et fais « 15 questions sur ce point » pour ta priorité n°1.","Écoute Part 2 et Écoute Parts 3-4 : lis les questions avant d'écouter, puis vérifie avec le texte traduit.","Textes Part 6 et Lecture Part 7 : une série de chaque.","Le soir : 20 min d'anglais (podcast ou série en VO avec sous-titres anglais)."]],
+["2026-12-03","Jeudi",["Deux séries de Mon programme perso (elles ciblent tes points faibles en Part 5).","Un Mini-TOEIC complet, puis un Examen blanc Part 5 chronométré (10 min).","Mes erreurs, puis relecture rapide des 8 fiches et du Lexique.","Prépare convocation + pièce d'identité. Couche-toi tôt : le sommeil rapporte plus que 2 h de révision en plus."]],
 ["2026-12-04","Vendredi",["Le matin : une série de 10 questions pour chauffer, pas plus.","Relis les 4 règles qui comptent dans <a href='#regles'>Règles du test</a>.","Pendant le test : jamais de case vide, et si tu bloques, tu passes."]]];
 
 const GT=[
@@ -511,9 +537,24 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const blankify=s=>esc(s).replace(/(\.{4,}|-{4,})/,'<span class="blank" aria-label="trou"></span>');
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 
-let store={answered:0,correct:0,wrong:[]};
-try{const s=JSON.parse(localStorage.getItem('toeicPrep')||'null');if(s)store=Object.assign(store,s)}catch(e){}
-const save=()=>{try{localStorage.setItem('toeicPrep',JSON.stringify(store))}catch(e){}};
+const PKEY='toeicProfiles';
+let DB={cur:null,p:{}};
+try{const d=JSON.parse(localStorage.getItem(PKEY)||'null');if(d&&d.p)DB=d}catch(e){}
+const blank=name=>({name,answered:0,correct:0,wrong:[],items:{},cats:{}});
+let store=DB.cur&&DB.p[DB.cur]?DB.p[DB.cur]:blank('');
+const save=()=>{if(!DB.cur)return;DB.p[DB.cur]=store;try{localStorage.setItem(PKEY,JSON.stringify(DB))}catch(e){}};
+function login(raw){
+  const name=String(raw||'').trim().replace(/\s+/g,' ').slice(0,30);if(!name)return;
+  const key=name.toLowerCase();
+  if(!DB.p[key]){const s=blank(name);
+    try{const old=JSON.parse(localStorage.getItem('toeicPrep')||'null');if(old&&old.answered&&!Object.keys(DB.p).length){s.answered=old.answered;s.correct=old.correct;s.wrong=old.wrong||[]}}catch(e){}
+    DB.p[key]=s}
+  DB.cur=key;store=DB.p[key];save();who();pick('a');
+}
+function logout(){DB.cur=null;try{localStorage.setItem(PKEY,JSON.stringify(DB))}catch(e){}store=blank('');S=null;who();render();if(location.hash==='#analyse')analyse()}
+function who(){const w=$('#who');if(!w)return;
+  w.innerHTML=DB.cur?`Session de <strong>${esc(store.name)}</strong> · <button class="lnk" id="chg">changer</button>`:'Pas encore de session';
+  const c=$('#chg');if(c)c.onclick=logout}
 
 const X=Object.assign({G:[],L:[],T:[],S:[],R:[]},window.EXTRA||{});
 const ALL={};
@@ -523,16 +564,95 @@ const mix=(base,o,ot,a)=>{const ix=shuffle(o.map((_,k)=>k));base.o=ix.map(k=>o[k
 const gItems=G.map((g,i)=>mix({id:'g'+i,kind:'g',q:g[0],tag:g[3],ex:g[4],tr:GT[i][0]},g[1],GT[i][1],g[2]))
   .concat(X.G.map((g,j)=>mix({id:'g'+(G.length+j),kind:'g',q:g[0],tag:g[3],ex:g[4],tr:g[5]},g[1],g[6],g[2])));
 const lItems=L.map((l,i)=>mix({id:'l'+i,kind:'l',q:l[0],tag:'Part 2',ex:l[3],tr:LT[i][0]},l[1],LT[i][1],l[2]))
-  .concat(X.L.map((l,j)=>mix({id:'l'+(L.length+j),kind:'l',q:l[0],tag:'Part 2',ex:l[3],tr:l[4]},l[1],l[5],l[2])));
+  .concat(X.L.map((l,j)=>mix({id:'l'+(L.length+j),kind:'l',q:l[0],tag:'Part 2',ex:l[4]?l[3]:l[3],tr:l[4]},l[1],l[5],l[2])));
 const tGroups=X.T.map((t,g)=>t.qs.map((q,k)=>mix({id:'t'+g+'-'+k,kind:'t',grp:g,n:k+1,q:q[0],qfr:q[3],ex:q[4],tag:t.type,lines:t.lines,fr:t.fr},q[1],null,q[2])));
 const sGroups=X.S.map((s,g)=>s.qs.map((q,k)=>mix({id:'s'+g+'-'+k,kind:'s',grp:g,gap:k+1,q:'',ex:q[2],tag:s.title,doc:s.text,docfr:s.fr},q[0],q[3],q[1])));
-const rGroups=X.R.map((r,g)=>r.qs.map((q,k)=>mix({id:'r'+g+'-'+k,kind:'r',grp:g,q:q[0],qfr:q[3],ex:q[4],tag:r.title,doc:r.text,docfr:r.fr},q[1],null,q[2])));
+const rGroups=X.R.map((r,g)=>r.qs.map((q,k)=>mix({id:'r'+g+'-'+k,kind:'r',grp:g,q:q[0],qfr:q[3],ex:q[4],cat:q[5]||null,tag:r.title,doc:r.text,docfr:r.fr},q[1],null,q[2])));
 let vTests=[],vItems=[];
+const READ=it=>'gvsr'.includes(it.kind);
+function catOf(it){
+  if(it.kind==='g')return it.tag;
+  if(it.kind==='v')return 'Vocabulaire (PDF)';
+  if(it.kind==='s')return insertion(it)?'Part 6 · phrase à insérer':'Part 6 · mot dans un texte';
+  if(it.kind==='r'){if(it.cat)return it.cat;const q=it.q;
+    if(/\bNOT\b/.test(q))return 'Part 7 · questions NOT';
+    if(/closest in meaning/i.test(q))return 'Part 7 · synonymes';
+    if(/suggested|most likely|mean when|implied|inferred/i.test(q))return 'Part 7 · déduction';
+    return 'Part 7 · détails'}
+  return it.kind==='l'?'Écoute Part 2':'Écoute Parts 3-4';
+}
+const TIPS={
+ 'Verbe':["Cherche le repère de temps (yesterday, since, next…) et demande-toi si le sujet fait l'action ou la subit (passif).",'#fiches'],
+ '-ing / to':['Apprends les deux listes : avoid, suggest, look forward to + -ing ; decide, plan, agree + to.','#fiches'],
+ 'Prépositions':["at / on / in pour le temps, by = au plus tard, until = jusqu'à, since = point de départ, for = durée.",'#fiches'],
+ 'Nature du mot':['Regarde juste avant le trou : the / a → nom ; un nom juste après → adjectif ; un verbe à côté → adverbe en -ly.','#fiches'],
+ 'Connecteurs':['Après le trou il y a sujet + verbe ? → although, because. Seulement un nom ? → despite, because of.','#fiches'],
+ 'Relatifs':['who = personne, which = chose, whose = dont, where = lieu.','#fiches'],
+ 'Pronoms':['Devant un nom : their, my. Seul : theirs, mine. Après un verbe : them, me.','#fiches'],
+ 'Accords':['Trouve le vrai sujet. each, every, the number of → singulier. information, equipment → jamais de -s.','#fiches'],
+ 'Comparatifs':['-er than ou more … than ; the most ; as … as.','#fiches'],
+ 'Mots piège':['rise / raise, lend / borrow, hard / hardly, attend / assist : revois la liste des faux amis.','#lexique'],
+ 'Expressions':['take effect, make a decision, out of stock, in charge of : à apprendre comme des blocs.','#lexique'],
+ 'Vocabulaire (PDF)':["Lis la phrase complète affichée après chaque réponse : c'est l'expression entière qu'il faut retenir.",'#lexique'],
+ 'Part 6 · mot dans un texte':["Lis la phrase d'avant et d'après : le temps du verbe dépend souvent du contexte.",'#strategies'],
+ 'Part 6 · phrase à insérer':["La bonne phrase reprend l'idée de la phrase d'avant et prépare celle d'après.",'#strategies'],
+ 'Part 7 · détails':["Lis la question d'abord, repère un mot-clé (date, nom, chiffre) et cherche-le dans le texte.",'#strategies'],
+ 'Part 7 · déduction':["« suggested », « most likely », « mean » : la réponse n'est pas écrite telle quelle, il faut la déduire.",'#strategies'],
+ 'Part 7 · questions NOT':['Retrouve les 3 réponses qui sont dans le texte : la 4e est la bonne.','#strategies'],
+ 'Part 7 · synonymes':['Remplace le mot par chaque réponse dans la phrase et garde celle qui garde le sens.','#strategies'],
+ 'Part 7 · plusieurs documents':["La réponse demande de relier une info du 1er document à une info du 2e.",'#strategies']};
+const P5CATS=['Verbe','-ing / to','Prépositions','Nature du mot','Connecteurs','Relatifs','Pronoms','Accords','Comparatifs','Mots piège','Expressions','Vocabulaire (PDF)'];
+const P67CATS=['Part 6 · mot dans un texte','Part 6 · phrase à insérer','Part 7 · détails','Part 7 · déduction','Part 7 · questions NOT','Part 7 · synonymes','Part 7 · plusieurs documents'];
+let BYCAT={};
+function buildCats(){BYCAT={};Object.values(ALL).forEach(it=>{if(!READ(it))return;const c=catOf(it);(BYCAT[c]=BYCAT[c]||[]).push(it)})}
+const acc=c=>{const [n,ok]=store.cats[c]||[0,0];return{n,ok,p:n?ok/n:null,w:n<2?0.5:1-(ok+1)/(n+2)}};
+function wpick(arr,wf){if(!arr.length)return null;const ws=arr.map(wf),t=ws.reduce((a,b)=>a+b,0);if(!t)return arr[Math.floor(Math.random()*arr.length)];let r=Math.random()*t;for(let i=0;i<arr.length;i++){r-=ws[i];if(r<=0)return arr[i]}return arr[arr.length-1]}
+function itemWeight(it){const h=store.items[it.id];if(!h)return 2;if(h[1]<h[0])return 3;return 0.25}
+function readDone(){return P5CATS.concat(P67CATS).reduce((a,c)=>a+acc(c).n,0)}
+function programme(){
+  const chosen=new Map(),add=it=>{if(it&&!chosen.has(it.id))chosen.set(it.id,it)};
+  const cats5=P5CATS.filter(c=>BYCAT[c]&&BYCAT[c].length),cats67=P67CATS.filter(c=>BYCAT[c]&&BYCAT[c].length);
+  if(readDone()<20){
+    cats5.forEach(c=>shuffle(BYCAT[c]).slice(0,2).forEach(add));
+    shuffle(cats67).slice(0,4).forEach(c=>add(shuffle(BYCAT[c])[0]));
+    return {diag:true,items:shuffle([...chosen.values()])};
+  }
+  shuffle(store.wrong.map(id=>ALL[id]).filter(it=>it&&READ(it))).slice(0,5).forEach(add);
+  let guard=0;
+  while(chosen.size<17&&guard++<400){const c=wpick(cats5,c=>acc(c).w**2+0.02);add(wpick(BYCAT[c].filter(x=>!chosen.has(x.id)),itemWeight))}
+  guard=0;
+  while(chosen.size<22&&guard++<200){const c=wpick(cats67,c=>acc(c).w**2+0.02);add(wpick(BYCAT[c].filter(x=>!chosen.has(x.id)),itemWeight))}
+  return {diag:false,items:shuffle([...chosen.values()])};
+}
+function analyse(){
+  const box=$('#ana');if(!box)return;
+  if(!DB.cur){box.innerHTML='<p>Crée d\'abord ta session avec ton prénom dans <a href="#entrainement">Entraînement</a>.</p>';return}
+  const row=c=>{const a=acc(c);if(!BYCAT[c])return '';const pc=a.p==null?null:Math.round(a.p*100);
+    const lvl=!a.n?'na':pc<50?'bad':pc<75?'mid':'good';
+    return `<div class="crow ${lvl}"><div class="cn"><strong>${esc(c)}</strong><span class="note">${a.n?a.ok+' / '+a.n+' juste'+(a.ok>1?'s':'')+(a.n<3?' · peu de données':''):'pas encore travaillé'}</span></div>
+    <div class="bar"><i style="width:${pc==null?0:Math.max(pc,3)}%"></i></div><span class="pc">${pc==null?'–':pc+' %'}</span>
+    <button class="btn ghost drill" data-c="${esc(c)}">S'entraîner</button></div>`};
+  const weak=P5CATS.concat(P67CATS).filter(c=>BYCAT[c]).map(c=>({c,...acc(c)})).filter(x=>x.n>=2).sort((x,y)=>(x.ok+1)/(x.n+2)-(y.ok+1)/(y.n+2)).slice(0,3).filter(x=>x.p<0.8);
+  const r5=P5CATS.reduce((a,c)=>{const x=acc(c);return[a[0]+x.ok,a[1]+x.n]},[0,0]);
+  const r67=P67CATS.reduce((a,c)=>{const x=acc(c);return[a[0]+x.ok,a[1]+x.n]},[0,0]);
+  const li=['Écoute Part 2','Écoute Parts 3-4'].reduce((a,c)=>{const x=acc(c);return[a[0]+x.ok,a[1]+x.n]},[0,0]);
+  const pct=([o,n])=>n?Math.round(o*100/n)+' %':'–';
+  box.innerHTML=`<h2>L'analyse de ${esc(store.name)}</h2>
+  <div class="kpis"><div><span>Part 5</span><strong>${pct(r5)}</strong><em>${r5[1]} questions</em></div><div><span>Parts 6-7</span><strong>${pct(r67)}</strong><em>${r67[1]} questions</em></div><div><span>Erreurs à revoir</span><strong>${store.wrong.length}</strong><em>dans Mes erreurs</em></div></div>
+  ${readDone()<20?'<p class="intro">Fais d\'abord le test de positionnement dans <strong>Mon programme perso</strong> (environ 28 questions) : l\'analyse sera plus fiable.</p>':''}
+  ${weak.length?`<h3>Tes 3 priorités</h3><div class="cols">${weak.map(w=>`<div class="box"><h3>${esc(w.c)} · ${Math.round(w.p*100)} %</h3><p>${TIPS[w.c][0]}</p><div class="row" style="margin-top:8px"><button class="btn drill" data-c="${esc(w.c)}">15 questions sur ce point</button><a href="${TIPS[w.c][1]}">Revoir la fiche</a></div></div>`).join('')}</div>`:''}
+  <div class="row" style="margin:20px 0 4px"><button class="btn" id="goprog">Lancer mon programme perso</button></div>
+  <h3>Part 5 par type de question</h3><div class="cats">${P5CATS.map(row).join('')}</div>
+  <h3>Parts 6 et 7</h3><div class="cats">${P67CATS.map(row).join('')}</div>
+  <p class="note" style="margin-top:16px">Écoute : ${pct(li)} de réussite sur ${li[1]} questions. Elle n'entre pas dans ton programme perso.</p>`;
+  box.querySelectorAll('.drill').forEach(b=>b.onclick=()=>{location.hash='#entrainement';pick('c',b.dataset.c)});
+  $('#goprog').onclick=()=>{location.hash='#entrainement';pick('a')};
+}
 const CATS=[...new Set(gItems.map(x=>x.tag))].sort((a,b)=>a.localeCompare(b,'fr'));
 $('#gcat').insertAdjacentHTML('beforeend',CATS.map(c=>`<option value="${esc(c)}">${esc(c)} (${gItems.filter(x=>x.tag===c).length} questions)</option>`).join(''));
 $('#bank').textContent=(gItems.length+lItems.length+tGroups.flat().length+sGroups.flat().length+rGroups.flat().length+1000).toLocaleString('fr-FR');
 
-const NAMES={g:'Grammaire',v:'Vocabulaire du PDF',l:'Écoute Part 2',t:'Écoute Parts 3-4',s:'Part 6 · Textes à compléter',r:'Part 7 · Lecture',x:'Examen blanc Part 5',m:'Mini-TOEIC',e:'Mes erreurs'};
+const NAMES={a:'Mon programme perso',c:'Entraînement ciblé',g:'Grammaire',v:'Vocabulaire du PDF',l:'Écoute Part 2',t:'Écoute Parts 3-4',s:'Part 6 · Textes à compléter',r:'Part 7 · Lecture',x:'Examen blanc Part 5',m:'Mini-TOEIC',e:'Mes erreurs'};
 const PART={g:'Part 5',v:'Part 5',l:'Part 2',t:'Parts 3-4',s:'Part 6',r:'Part 7'};
 let S=null,timerId=null;
 const isMock=()=>S&&(S.mode==='x'||S.mode==='m');
@@ -546,7 +666,10 @@ function start(mode,items){
   render();
 }
 const groups=(gs,n)=>shuffle(gs).slice(0,n).flat();
-function pick(mode){
+function pick(mode,arg){
+  if(!DB.cur){S=null;render();return}
+  if(mode==='a'){const pr=programme();start('a',pr.items);S.diag=pr.diag;render();return}
+  if(mode==='c'){start('c',shuffle(BYCAT[arg]||[]).sort((x,y)=>itemWeight(y)-itemWeight(x)).slice(0,15));S.cat=arg;render();return}
   if(mode==='g'){const c=$('#gcat').value;start('g',c==='r'?shuffle(gItems).slice(0,20):shuffle(gItems.filter(x=>x.tag===c)))}
   else if(mode==='v'){const t=$('#theme').value;start('v',t==='r'?shuffle(vItems).slice(0,10):vTests[+t].slice())}
   else if(mode==='l')start('l',shuffle(lItems).slice(0,15));
@@ -581,6 +704,8 @@ function answer(k){
   const it=S.items[S.i];if(S.ans[S.i]!=null)return;
   S.ans[S.i]=k;const ok=k===it.a;
   store.answered++;if(ok)store.correct++;
+  const h=store.items[it.id]||[0,0];h[0]++;if(ok)h[1]++;store.items[it.id]=h;
+  const ct=catOf(it),cs=store.cats[ct]||[0,0];cs[0]++;if(ok)cs[1]++;store.cats[ct]=cs;
   if(!ok&&!store.wrong.includes(it.id))store.wrong.push(it.id);
   if(ok&&S.mode==='e')store.wrong=store.wrong.filter(x=>x!==it.id);
   save();
@@ -606,13 +731,25 @@ const insertion=it=>it.kind==='s'&&it.o.some(o=>o.length>30);
 
 function render(){
   const c=$('#card');
+  if(!DB.cur){
+    const names=Object.values(DB.p).map(p=>p.name);
+    c.innerHTML=`<h2>Qui révise ?</h2><p>Entre ton prénom pour avoir ta session perso : l'app retient tes erreurs et te propose des exercices sur tes points faibles.</p>
+    <form id="lg" class="row" style="margin-top:6px"><label for="pn" class="note" style="width:100%">Ton prénom</label><input id="pn" autocomplete="given-name" maxlength="30" placeholder="ex. Baptiste" required><button class="btn">Commencer</button></form>
+    ${names.length?'<p class="note" style="margin-top:18px">Ou reprends une session :</p><div class="row" style="margin-top:6px">'+names.map(n=>`<button class="btn ghost pf" data-n="${esc(n)}">${esc(n)}</button>`).join('')+'</div>':''}
+    <p class="note" style="margin-top:18px">Ta progression reste sur cet appareil : rien n'est envoyé en ligne.</p>`;
+    $('#lg').onsubmit=e=>{e.preventDefault();login($('#pn').value)};
+    c.querySelectorAll('.pf').forEach(b=>b.onclick=()=>login(b.dataset.n));
+    $('#grid').innerHTML='';$('#stats').innerHTML='';$('#gpick').hidden=true;$('#vpick').hidden=true;
+    document.querySelectorAll('.mode').forEach(b=>b.setAttribute('aria-pressed','false'));
+    return;
+  }
   if(!S||!S.items.length){
     c.innerHTML=S&&S.mode==='e'?'<h2>Aucune erreur à revoir</h2><p>Tes questions ratées arrivent ici automatiquement. Fais une série, puis reviens.</p>':'<p>Chargement…</p>';
     grid();stats();return;
   }
   if(S.done)return results();
   const it=S.items[S.i],a=S.ans[S.i],shown=a!=null,mock=isMock(),open=shown&&!mock;
-  const head=`<div class="meta"><span>${NAMES[S.mode]}${(S.mode==='m'||S.mode==='e')&&PART[it.kind]!==it.tag?' · '+PART[it.kind]:''}${it.tag?' · '+esc(it.tag):''}${it.kind==='v'&&it.theme?' · '+esc(it.theme):''}</span><span>Question ${S.i+1} / ${S.items.length}${S.mode==='x'?' · <span class="timer" id="tm">10:00</span>':''}</span></div>`+(S.i>0||shown?'<button class="lnk" id="restart">Recommencer cette série à zéro</button>':'');
+  const head=(S.mode==='a'&&S.i===0&&!shown?`<p class="intro">${S.diag?'Premier passage : ce test de positionnement mélange tous les types de questions de Reading (surtout Part 5) pour repérer tes points faibles.':'Série construite sur tes points faibles : surtout de la Part 5, plus quelques questions de Parts 6-7 et tes erreurs passées.'}</p>`:'')+(S.mode==='c'&&S.i===0&&!shown&&TIPS[S.cat]?`<p class="intro"><strong>Rappel :</strong> ${TIPS[S.cat][0]}</p>`:'')+`<div class="meta"><span>${NAMES[S.mode]}${['m','e','a','c'].includes(S.mode)&&PART[it.kind]!==it.tag?' · '+PART[it.kind]:''}${it.tag?' · '+esc(it.tag):''}${it.kind==='v'&&it.theme?' · '+esc(it.theme):''}</span><span>Question ${S.i+1} / ${S.items.length}${S.mode==='x'?' · <span class="timer" id="tm">10:00</span>':''}</span></div>`+(S.i>0||shown?'<button class="lnk" id="restart">Recommencer cette série à zéro</button>':'');
   let body;
   if(it.kind==='l'){
     body=`<p class="note">Écoute la question puis les 3 réponses (A, B, C). Le jour du test, elles ne sont pas écrites.</p>
@@ -644,7 +781,7 @@ function render(){
   c.innerHTML=head+body+`<div class="opts">${opts}</div>`+fb;
   c.querySelectorAll('.opt').forEach(b=>b.onclick=()=>answer(+b.dataset.k));
   const nx=$('#nx');if(nx){nx.onclick=next;nx.focus({preventScroll:true})}
-  const rs=$('#restart');if(rs)rs.onclick=()=>pick(S.mode);
+  const rs=$('#restart');if(rs)rs.onclick=()=>pick(S.mode,S.cat);
   const sk=$('#skip');if(sk)sk.onclick=()=>{S.ans[S.i]=-1;next()};
   const spk=$('#spk');if(spk)spk.onclick=()=>speak(it);
   const trq=$('#trq');if(trq)trq.onclick=()=>{const q=$('#qfr');if(q)q.hidden=false;trq.remove()};
@@ -664,13 +801,13 @@ function results(){
   const n=S.items.length,good=S.items.filter((it,i)=>S.ans[i]===it.a).length,pc=Math.round(good*100/n);
   const msg=pc>=80?'Excellent, tu maîtrises.':pc>=60?'Bien. Revois tes erreurs et tu gagnes encore des points.':pc>=40?'Correct pour un début. Les fiches et Mes erreurs vont te faire progresser vite.':"Pas grave : c'est en ratant ici que tu ne rateras pas vendredi. Lis les explications puis refais Mes erreurs.";
   let parts='';
-  if(S.mode==='m'){const by={};S.items.forEach((it,i)=>{const p=PART[it.kind];by[p]=by[p]||[0,0];by[p][1]++;if(S.ans[i]===it.a)by[p][0]++});
+  if(S.mode==='m'||S.mode==='a'){const by={};S.items.forEach((it,i)=>{const p=S.mode==='a'?catOf(it):PART[it.kind];by[p]=by[p]||[0,0];by[p][1]++;if(S.ans[i]===it.a)by[p][0]++});
     parts='<div class="parts">'+Object.entries(by).map(([p,[g,t]])=>`<div><span>${p}</span><strong>${g} / ${t}</strong></div>`).join('')+'</div>'}
   const list=S.items.map((it,i)=>{const a=S.ans[i],ok=a===it.a;
     return `<li class="${ok?'k':''}"><strong>${i+1}.</strong> ${label(it)}<br>${ok?'Bonne réponse':'Ta réponse : '+(a==null||a<0?'aucune':esc(it.o[a]))+' · Bonne réponse : <strong>'+esc(it.o[it.a])+'</strong>'}${it.ot&&!ok?' ('+esc(it.ot[it.a])+')':''}${it.tr?'<br><span class="note">'+esc(it.tr)+'</span>':''}${it.qfr?'<br><span class="note">'+esc(it.qfr)+'</span>':''}${isMock()&&!ok?'<br><span class="note">'+explain(it)+'</span>':''}</li>`}).join('');
   $('#card').innerHTML=`<div class="meta"><span>${NAMES[S.mode]} terminé</span></div><div class="big">${good} / ${n}</div><p style="margin-top:10px"><strong>${pc} %</strong> · ${msg}</p>${parts}
-  <div class="row"><button class="btn" id="again">Nouvelle série</button><button class="btn ghost" id="toerr">Revoir mes erreurs (${store.wrong.length})</button></div><ul class="rev">${list}</ul>`;
-  $('#again').onclick=()=>pick(S.mode);$('#toerr').onclick=()=>pick('e');
+  ${S.mode==='a'||S.mode==='c'?'<p class="note" style="margin-top:12px">Ton analyse est à jour : <a href="#analyse">voir Mon analyse</a>.</p>':''}<div class="row"><button class="btn" id="again">Nouvelle série</button><button class="btn ghost" id="toerr">Revoir mes erreurs (${store.wrong.length})</button></div><ul class="rev">${list}</ul>`;
+  $('#again').onclick=()=>pick(S.mode,S.cat);$('#toerr').onclick=()=>pick('e');
   grid();stats();
 }
 function grid(){
@@ -687,9 +824,9 @@ function stats(){
   <button class="btn ghost rz" id="rst-a" data-t="Tout remettre à zéro">Tout remettre à zéro</button>
   <p class="note" id="rst-msg" style="margin:8px 0 0"></p>`;
   const arm=(id,msg,fn)=>{const b=$(id);b.onclick=()=>{if(b.dataset.c){fn();stats();$('#rst-msg').textContent=msg}else{document.querySelectorAll('.rz').forEach(x=>{delete x.dataset.c;x.textContent=x.dataset.t});b.dataset.c=1;b.textContent='Appuie encore pour confirmer'}}};
-  arm('#rst-s','Série recommencée.',()=>{if(S)pick(S.mode)});
+  arm('#rst-s','Série recommencée.',()=>{if(S)pick(S.mode,S.cat)});
   arm('#rst-e','Liste d\'erreurs vidée.',()=>{store.wrong=[];save();if(S&&S.mode==='e')pick('e')});
-  arm('#rst-a','Tout est remis à zéro.',()=>{store={answered:0,correct:0,wrong:[]};save();if(S)pick(S.mode==='e'?'g':S.mode)});
+  arm('#rst-a','Tout est remis à zéro.',()=>{store=blank(store.name);save();pick('a')});
 }
 
 document.querySelectorAll('.mode').forEach(b=>b.onclick=()=>pick(b.dataset.m));
@@ -714,19 +851,20 @@ const lexRender=()=>{const f=($('#lq2').value||'').trim().toLowerCase();let n=0;
     return r.length?`<div><h3>${esc(t)}</h3><div class="scroll"><table><thead><tr><th>Anglais</th><th>Français</th></tr></thead><tbody>${r.map(x=>`<tr><td>${esc(x[0])}</td><td>${esc(x[1])}${x[2]?'<br><span class="note"><em>'+esc(x[2])+'</em></span>':''}</td></tr>`).join('')}</tbody></table></div></div>`:''}).join('');
   $('#lcount').textContent=f?n+' résultat'+(n>1?'s':''):LEX.reduce((a,x)=>a+x[1].length,0)+' mots et expressions';};
 $('#lq2').addEventListener('input',lexRender);lexRender();
-const VIEWS=['entrainement','regles','strategies','fiches','lexique','plan'];
+const VIEWS=['entrainement','analyse','regles','strategies','fiches','lexique','plan'];
 function route(){const h=location.hash.slice(1),v=VIEWS.includes(h)?h:'entrainement';
   VIEWS.forEach(x=>$('#v-'+x).classList.toggle('on',x===v));
   document.querySelectorAll('nav a').forEach(a=>{if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   if(v!=='entrainement'){try{speechSynthesis.cancel()}catch(e){}}
+  if(v==='analyse')analyse();
 }
 window.addEventListener('hashchange',route);route();
 try{speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>{}}catch(e){}
 
-pick('g');
+buildCats();who();pick('a');
 fetch('questions.json').then(r=>r.json()).then(d=>{
   vTests=d.map(t=>t.qs.map((q,i)=>reg({id:'v'+t.id+'-'+i,kind:'v',q:q.q,o:q.o,a:q.a,f:q.f,tag:'',theme:t.title})));
-  vItems=vTests.flat();
+  vItems=vTests.flat();buildCats();if(location.hash==='#analyse')analyse();
   $('#theme').insertAdjacentHTML('beforeend',d.map((t,i)=>`<option value="${i}">${t.id}. ${esc(t.title)}</option>`).join(''));
   stats();
 }).catch(()=>{const n=document.createElement('p');n.className='note';n.textContent="Les questions du PDF n'ont pas pu se charger : les autres modes restent disponibles.";$('#vpick').after(n)});
