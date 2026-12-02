@@ -72,6 +72,15 @@ nav a[aria-current=page]{background:var(--bg);border-color:var(--red);margin-bot
 .fb{margin-top:20px;padding:16px 18px;border-radius:12px;background:var(--tint);border-left:5px solid var(--red)}
 .fb.ok{background:var(--okTint);border-color:var(--ok)}
 .fb b{display:block;font-size:18px;margin-bottom:4px}
+.trs{margin:10px 0 0;padding-top:10px;border-top:1px dashed var(--line);color:var(--soft)}
+.trs strong{color:var(--ink)}
+.opt{flex-wrap:wrap;column-gap:14px;row-gap:2px}
+.tr{margin-left:auto;color:var(--soft);font-size:15px;text-align:right}
+.lex{display:grid;gap:22px;margin-top:14px}
+.lex td:first-child{font-weight:700;width:40%}
+.lex td.ex{color:var(--soft);font-size:14px}
+#lq2{width:100%;max-width:420px;min-height:48px;padding:10px 14px;border-radius:12px;border:2px solid var(--line);background:var(--card);font:inherit;font-size:16px;color:var(--ink)}
+#lq2:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px}
 .btn{min-height:46px;padding:10px 20px;border-radius:12px;border:2px solid var(--lead);background:var(--lead);color:var(--leadInk);font-weight:700;cursor:pointer}
 .btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
@@ -88,6 +97,23 @@ select{min-height:46px;padding:8px 12px;border-radius:12px;border:2px solid var(
 .stats{margin-top:16px;padding-top:14px;border-top:1.5px dashed var(--line);font-size:14px}
 .stats div{display:flex;justify-content:space-between;gap:8px;padding:3px 0}
 .stats strong{font-variant-numeric:tabular-nums}
+.rz{width:100%;margin-top:8px;min-height:44px;font-size:15px}
+.rz[data-c]{border-color:var(--red);color:var(--red)}
+.doc{white-space:pre-wrap;background:var(--tint);border-radius:12px;padding:16px 18px;margin-bottom:18px;font-size:16px;line-height:1.6;overflow-wrap:anywhere}
+.gap{font-weight:700;color:var(--red)}
+.gap.cur{background:var(--card);border:2px solid var(--red);border-radius:6px;padding:0 6px;white-space:nowrap}
+.audio{background:var(--tint);border-radius:12px;padding:14px 16px}
+.trans{margin-top:12px;font-size:16px}
+.trans p{margin:0 0 10px}
+.fr{color:var(--soft);font-style:italic}
+.qfr{margin:-12px 0 18px;color:var(--soft);font-style:italic}
+.dfr{margin-top:12px}
+.dfr summary{cursor:pointer;font-weight:600;color:var(--red);min-height:44px;display:flex;align-items:center}
+.dfr .doc{margin:6px 0 0}
+.parts{display:grid;grid-template-columns:repeat(auto-fit,minmax(8em,1fr));gap:8px;margin:14px 0 0}
+.parts div{border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;display:flex;justify-content:space-between;gap:8px}
+.parts strong{font-variant-numeric:tabular-nums;white-space:nowrap}
+.lnk{display:inline-block;margin:-6px 0 12px;padding:6px 0;background:none;border:0;color:var(--red);font:inherit;font-size:14px;font-weight:600;text-decoration:underline;cursor:pointer}
 .big{font-size:clamp(48px,9vw,88px);font-weight:800;font-stretch:118%;line-height:1;color:var(--red)}
 .rev{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:8px}
 .rev li{padding:10px 12px;border-radius:10px;border:1.5px solid var(--line);font-size:15px}
@@ -117,22 +143,31 @@ code{font:inherit;font-weight:700;color:var(--red)}
 <body>
 <header class="band"><div class="wrap">
   <div class="top">
-    <div><h1>Prépa TOEIC</h1><p class="note sub" style="margin:6px 0 0">1 000 questions de ton PDF, 40 questions de grammaire expliquées, de l'écoute, les règles et un plan jusqu'à vendredi.</p></div>
+    <div><h1>Prépa TOEIC</h1><p class="note sub" style="margin:6px 0 0"><span id="bank">1 200</span> questions sur toutes les parties du test, traduites et expliquées, avec un lexique, les règles et un plan jusqu'à vendredi.</p></div>
     <div class="count"><b id="jx">J-3</b><span id="jt">avant le TOEIC, vendredi 4&nbsp;décembre</span></div>
   </div>
   <nav aria-label="Sections">
-    <a href="#entrainement">Entraînement</a><a href="#regles">Règles du test</a><a href="#strategies">Stratégies</a><a href="#fiches">Fiches grammaire</a><a href="#plan">Plan 4 jours</a>
+    <a href="#entrainement">Entraînement</a><a href="#regles">Règles du test</a><a href="#strategies">Stratégies</a><a href="#fiches">Fiches grammaire</a><a href="#lexique">Lexique FR</a><a href="#plan">Plan 4 jours</a>
   </nav>
 </div></header>
 
 <main>
 <section class="view band" id="v-entrainement"><div class="wrap">
   <div class="modes" role="group" aria-label="Mode d'entraînement">
-    <button class="mode" data-m="g">Grammaire express</button>
+    <button class="mode" data-m="g">Grammaire</button>
     <button class="mode" data-m="v">Vocabulaire du PDF</button>
-    <button class="mode" data-m="x">Examen blanc Part 5</button>
     <button class="mode" data-m="l">Écoute Part 2</button>
+    <button class="mode" data-m="t">Écoute Parts 3-4</button>
+    <button class="mode" data-m="s">Textes Part 6</button>
+    <button class="mode" data-m="r">Lecture Part 7</button>
+    <button class="mode" data-m="x">Examen blanc Part 5</button>
+    <button class="mode" data-m="m">Mini-TOEIC complet</button>
     <button class="mode" data-m="e">Mes erreurs</button>
+  </div>
+  <div id="gpick" class="row" style="margin:-4px 0 18px" hidden>
+    <label for="gcat" class="note">Catégorie</label>
+    <select id="gcat"><option value="r">20 questions au hasard (toutes catégories)</option></select>
+    <button class="btn ghost" id="ggo">Nouvelle série</button>
   </div>
   <div id="vpick" class="row" style="margin:-4px 0 18px" hidden>
     <label for="theme" class="note">Thème</label>
@@ -204,6 +239,15 @@ code{font:inherit;font-weight:700;color:var(--red)}
   <div class="cols" id="fiches"></div>
 </div></section>
 
+<section class="view band" id="v-lexique"><div class="wrap">
+  <h2>Lexique anglais → français</h2>
+  <p>Les connecteurs, les petits mots et le vocabulaire pro qui reviennent tout le temps au TOEIC, avec leur traduction.</p>
+  <label for="lq2" class="note" style="display:block;margin-bottom:6px">Chercher un mot (en anglais ou en français)</label>
+  <input id="lq2" type="search" autocomplete="off" placeholder="ex. despite, facture, reporter">
+  <p class="note" id="lcount" style="margin-top:8px"></p>
+  <div class="lex" id="lex"></div>
+</div></section>
+
 <section class="view band" id="v-plan"><div class="wrap">
   <h2>Ton plan jusqu'à vendredi</h2>
   <p>Environ 1 h à 1 h 30 par jour suffit. Le but n'est pas d'apprendre tout l'anglais en 3 jours, c'est de connaître le test, ses pièges et de gagner des points faciles.</p>
@@ -212,6 +256,7 @@ code{font:inherit;font-weight:700;color:var(--red)}
 </div></section>
 </main>
 
+<script src="contenu.js"></script>
 <script>
 {
 const G=[
@@ -274,21 +319,193 @@ const L=[
 ["Let's review the proposal tomorrow morning.",["It was a nice view.","I have a call at nine. How about ten?","Tomorrow was good."],1,"Suggestion : on accepte, refuse ou propose autre chose. « view / review » : piège sonore."]];
 
 const FICHES=[
-["Trouver la nature du mot",["Nom : <code>-tion</code>, <code>-ment</code>, <code>-ness</code>, <code>-ity</code>, <code>-ance</code>, <code>-er</code>","Adjectif : <code>-ive</code>, <code>-ful</code>, <code>-able</code>, <code>-ous</code>, <code>-al</code>, <code>-ent</code>","Adverbe : <code>-ly</code> · Verbe : <code>-ize</code>, <code>-ify</code>, <code>-en</code>","the / a / adjectif + <strong>NOM</strong>","be, seem, become + <strong>ADJECTIF</strong>","devant un verbe, un adjectif, ou entre has et le participe : <strong>ADVERBE</strong>"]],
-["Prépositions de temps",["<code>at</code> 9 A.M., <code>on</code> Monday / May 5, <code>in</code> May / 2026 / the morning","<code>by</code> Friday = au plus tard · <code>until</code> Friday = jusqu'à","<code>since</code> 2019 (point de départ) · <code>for</code> 3 years (durée)","<code>within</code> 2 days = dans un délai de · <code>during</code> the meeting = pendant","<code>upon</code> receipt = dès réception"]],
-["Les temps et leurs signaux",["Present perfect : <code>since</code>, <code>for</code>, <code>already</code>, <code>yet</code>, <code>recently</code>","Prétérit : <code>yesterday</code>, <code>ago</code>, <code>last</code> week","Plus-que-parfait : <code>by the time</code> + passé","Futur : <code>next</code>, <code>tomorrow</code>, <code>soon</code>","<code>if</code> / <code>when</code> / <code>as soon as</code> + présent (jamais will)","be + participe passé = passif"]],
-["Connecteurs",["<code>although</code>, <code>even though</code> + phrase","<code>despite</code>, <code>in spite of</code> + nom ou -ing","<code>because</code> + phrase · <code>because of</code>, <code>due to</code> + nom","<code>however</code> en début de phrase, suivi d'une virgule","<code>either … or</code>, <code>neither … nor</code>, <code>both … and</code>, <code>not only … but also</code>"]],
-["Verbe + -ing ou + to",["+ -ing : <code>avoid</code>, <code>consider</code>, <code>suggest</code>, <code>finish</code>, <code>mind</code>, <code>look forward to</code>, <code>be used to</code>","+ to : <code>decide</code>, <code>plan</code>, <code>agree</code>, <code>hope</code>, <code>need</code>, <code>want</code>, <code>expect</code>","<code>let</code> / <code>make</code> + base verbale (let him go)","Après une préposition (for, about, before…) : -ing"]],
-["Pronoms relatifs et pronoms",["<code>who</code> = personne sujet · <code>whom</code> = personne complément","<code>whose</code> = dont / possession · <code>which</code> = chose","<code>those who</code> = ceux qui","Après un verbe ou une préposition : <code>me</code>, <code>him</code>, <code>them</code>","Possessif devant un nom : <code>my</code>, <code>their</code> ; seul : <code>mine</code>, <code>theirs</code>"]],
-["Accords sujet-verbe",["<code>each</code>, <code>every</code>, <code>everyone</code> → singulier","<code>the number of</code> → singulier · <code>a number of</code> → pluriel","Cherche le vrai sujet : The price <em>of the tickets</em> <strong>is</strong>","Indénombrables (pas de -s, <code>much</code>) : information, equipment, advice, furniture, luggage"]],
-["Paires piège",["<code>affect</code> (verbe) / <code>effect</code> (nom)","<code>rise</code> (monter tout seul) / <code>raise</code> (augmenter quelque chose)","<code>lend</code> (prêter) / <code>borrow</code> (emprunter)","<code>hard</code> (dur) / <code>hardly</code> (à peine) · <code>late</code> / <code>lately</code> (récemment)","<code>interesting</code> (une chose) / <code>interested</code> (une personne)","<code>economic</code> (de l'économie) / <code>economical</code> (pas cher)"]]];
+["Trouver la nature du mot",["Nom (noun) : <code>-tion</code>, <code>-ment</code>, <code>-ness</code>, <code>-ity</code>, <code>-ance</code>, <code>-er</code> · ex. information, management, clarity","Adjectif : <code>-ive</code>, <code>-ful</code>, <code>-able</code>, <code>-ous</code>, <code>-al</code>, <code>-ent</code> · ex. effective (efficace), useful (utile)","Adverbe : <code>-ly</code> (≈ -ment en français) · ex. quickly = rapidement","Verbe : <code>-ize</code>, <code>-ify</code>, <code>-en</code> · ex. organize, clarify, shorten","the / a / adjectif + <strong>NOM</strong>","be (être), seem (sembler), become (devenir) + <strong>ADJECTIF</strong>","devant un verbe, un adjectif, ou entre has et le participe : <strong>ADVERBE</strong>"]],
+["Prépositions de temps",["<code>at</code> 9 A.M. = à 9 h · <code>on</code> Monday = lundi · <code>in</code> May = en mai","<code>by</code> Friday = d'ici vendredi, au plus tard · <code>until</code> Friday = jusqu'à vendredi","<code>since</code> 2019 = depuis 2019 (point de départ) · <code>for</code> 3 years = depuis / pendant 3 ans (durée)","<code>within</code> 2 days = dans un délai de 2 jours · <code>during</code> the meeting = pendant la réunion","<code>upon</code> receipt = dès réception · <code>prior to</code> = avant"]],
+["Les temps et leurs signaux",["Present perfect (have + participe, ≈ passé composé) : <code>since</code> (depuis), <code>for</code> (depuis), <code>already</code> (déjà), <code>yet</code> (encore / déjà), <code>recently</code> (récemment)","Prétérit (passé) : <code>yesterday</code> (hier), <code>ago</code> (il y a), <code>last week</code> (la semaine dernière)","Plus-que-parfait (had + participe) : <code>by the time</code> (au moment où) + passé","Futur (will) : <code>next</code> (prochain), <code>tomorrow</code> (demain), <code>soon</code> (bientôt)","<code>if</code> (si) / <code>when</code> (quand) / <code>as soon as</code> (dès que) + présent, jamais will","be + participe passé = passif (« est fait par »)"]],
+["Connecteurs",["<code>although</code>, <code>even though</code> = bien que, même si + phrase","<code>despite</code>, <code>in spite of</code> = malgré + nom ou -ing","<code>because</code> = parce que + phrase · <code>because of</code>, <code>due to</code> = à cause de + nom","<code>however</code> = cependant (début de phrase + virgule)","<code>unless</code> = à moins que · <code>whereas</code> = alors que","<code>either … or</code> = soit … soit · <code>neither … nor</code> = ni … ni · <code>both … and</code> = à la fois … et","Liste complète traduite dans l'onglet <a href='#lexique'>Lexique</a>"]],
+["Verbe + -ing ou + to",["+ -ing : <code>avoid</code> (éviter), <code>consider</code> (envisager), <code>suggest</code> (suggérer), <code>finish</code> (finir), <code>mind</code> (déranger), <code>look forward to</code> (avoir hâte de), <code>be used to</code> (avoir l'habitude de)","+ to : <code>decide</code> (décider), <code>plan</code> (prévoir), <code>agree</code> (accepter), <code>hope</code> (espérer), <code>need</code> (avoir besoin), <code>want</code> (vouloir), <code>expect</code> (s'attendre à)","<code>let</code> (laisser) / <code>make</code> (faire faire) + base verbale : let him go","Après une préposition (for, about, before…) : -ing"]],
+["Pronoms relatifs et pronoms",["<code>who</code> = qui (personne) · <code>whom</code> = que, à qui (personne)","<code>whose</code> = dont (possession) · <code>which</code> = qui, que, lequel (chose)","<code>those who</code> = ceux qui","Après un verbe ou une préposition : <code>me</code> (me, moi), <code>him</code> (le, lui), <code>them</code> (les, eux)","Devant un nom : <code>my</code> (mon), <code>their</code> (leur) · seul : <code>mine</code> (le mien), <code>theirs</code> (le leur)"]],
+["Accords sujet-verbe",["<code>each</code> (chaque), <code>every</code> (chaque), <code>everyone</code> (tout le monde) → verbe au singulier","<code>the number of</code> (le nombre de) → singulier · <code>a number of</code> (plusieurs) → pluriel","Cherche le vrai sujet : The price <em>of the tickets</em> <strong>is</strong> (le prix… est)","Indénombrables, jamais de -s, avec <code>much</code> : information, equipment (matériel), advice (conseils), furniture (meubles), luggage (bagages)"]],
+["Paires piège",["<code>affect</code> = toucher, influencer (verbe) / <code>effect</code> = effet (nom)","<code>rise</code> = monter tout seul / <code>raise</code> = augmenter quelque chose","<code>lend</code> = prêter / <code>borrow</code> = emprunter","<code>hard</code> = dur / <code>hardly</code> = à peine · <code>late</code> = en retard / <code>lately</code> = récemment","<code>interesting</code> = intéressant (une chose) / <code>interested</code> = intéressé (une personne)","<code>economic</code> = économique, de l'économie / <code>economical</code> = pas cher, économe"]]];
 
 const DAYS=[
 ["2026-12-01","Mardi",["Lis <a href='#regles'>Règles du test</a> et <a href='#strategies'>Stratégies</a> (20 min).","Fais les 40 questions de Grammaire express. Lis bien chaque explication.","Relis les fiches des catégories où tu t'es trompé."]],
-["2026-12-02","Mercredi",["Refais Mes erreurs jusqu'à ce que la liste soit vide.","3 thèmes de Vocabulaire du PDF : Business Expressions, At the Office, Money Matters.","Écoute Part 2 en entier, deux fois. Écoute aussi 20 min d'anglais (podcast, série en VO avec sous-titres anglais)."]],
-["2026-12-03","Jeudi",["Deux Examens blancs Part 5 chronométrés (10 min chacun).","Mes erreurs, puis relecture rapide des 8 fiches.","Prépare convocation + pièce d'identité. Couche-toi tôt : le sommeil rapporte plus que 2 h de révision en plus."]],
+["2026-12-02","Mercredi",["Deux séries de Grammaire, puis Mes erreurs jusqu'à ce que la liste soit vide.","Écoute Part 2 et Écoute Parts 3-4 : lis les questions avant d'écouter, puis vérifie avec le texte traduit.","Textes Part 6 et Lecture Part 7 : une série de chaque.","Le soir : 20 min d'anglais (podcast ou série en VO avec sous-titres anglais)."]],
+["2026-12-03","Jeudi",["Un Mini-TOEIC complet, puis un Examen blanc Part 5 chronométré (10 min).","Mes erreurs, puis relecture rapide des 8 fiches et du Lexique.","Prépare convocation + pièce d'identité. Couche-toi tôt : le sommeil rapporte plus que 2 h de révision en plus."]],
 ["2026-12-04","Vendredi",["Le matin : une série de 10 questions pour chauffer, pas plus.","Relis les 4 règles qui comptent dans <a href='#regles'>Règles du test</a>.","Pendant le test : jamais de case vide, et si tu bloques, tu passes."]]];
 
+const GT=[
+["L'équipe marketing va ------- le nouveau produit le mois prochain.",["lancer","lançant","lancé","lance"]],
+["Mme Tanaka travaille dans l'entreprise ------- 2019.",["pendant (une durée)","depuis (point de départ)","au cours de","à partir de"]],
+["Merci de rendre votre rapport ------- vendredi au plus tard.",["jusqu'à","d'ici / au plus tard","à","dans / en"]],
+["Le directeur a été impressionné par la ------- de la proposition.",["clair (adjectif)","clarifier (verbe)","clarté (nom)","clairement (adverbe)"]],
+["Le nouveau logiciel est ------- plus facile à utiliser que l'ancienne version.",["très","beaucoup / bien","plus","le plus"]],
+["------- la forte pluie, l'événement en plein air n'a pas été annulé.",["bien que","parce que","malgré","cependant"]],
+["------- la pluie soit tombée, l'événement a eu lieu comme prévu.",["malgré","bien que","en dépit de","à cause de"]],
+["Nous avons hâte de vous ------- à la conférence.",["voir","voir (forme -ing)","vu","être vu"]],
+["Les employés ------- ont suivi la formation recevront un certificat.",["qui / lequel (chose)","dont","qui (personne)","que / à qui (personne)"]],
+["Toutes les candidatures doivent être envoyées -------.",["électronique (adjectif)","par voie électronique (adverbe)","l'électronique (nom)","électrique"]],
+["Si la livraison ------- en retard, nous vous contacterons immédiatement.",["arrivera","arrive","est arrivée","arrivant"]],
+["Ni le directeur ------- son assistant n'ont assisté à la réunion.",["ou","et","ni","mais"]],
+["La salle de conférence est réservée à ------- qui se sont inscrits à l'avance.",["eux / les","ceux-ci","ils","ceux"]],
+["Le rapport a été ------- par l'équipe finance la semaine dernière.",["préparer","préparant","préparé","préparation (nom)"]],
+["M. Lee est responsable ------- l'organisation de la réunion annuelle.",["de (possession)","à","de (responsible for)","avec"]],
+["L'entreprise a ------- embauché trois nouveaux ingénieurs.",["récent (adjectif)","récemment (adverbe)","caractère récent (nom)","plus récent"]],
+["Les ventes ont augmenté ------- 15 % le trimestre dernier.",["de (possession)","à","de (un écart de +15 %)","sur"]],
+["Les candidats doivent avoir au moins cinq ans d'expérience -------.",["pertinence (nom)","pertinente (adjectif)","de façon pertinente (adverbe)","pertinence (nom)"]],
+["Merci de ------- contacter si vous avez des questions sur le planning.",["je","mon / ma","me / moi","le mien"]],
+["Les articles seront expédiés ------- réception du paiement.",["dès","depuis","pendant","parmi"]],
+["Quand le client est arrivé, l'équipe ------- la présentation.",["finit","a fini","avait fini","finira"]],
+["Le conseil d'administration ------- la proposition mardi prochain.",["a discuté","discutera","a discuté (jusqu'à maintenant)","discutant"]],
+["La réunion a été reportée ------- nouvel ordre.",["d'ici","jusqu'à","depuis","dans un délai de"]],
+["------- vous avez besoin d'aide, appelez la réception.",["voudrait","pourrait","si jamais (= If)","avait"]],
+["La nouvelle politique va ------- tous les employés.",["toucher / affecter (verbe)","effet (nom)","efficace","affection"]],
+["Notre équipe a travaillé ------- pour respecter la date limite.",["à peine","dur","dureté","plus dur que"]],
+["Le séminaire était si ------- que beaucoup de participants ont demandé une deuxième session.",["intéressé (une personne)","intérêt","intéressant (une chose)","curieusement"]],
+["Chacun des candidats ------- interviewé par deux managers.",["étaient","sont","a été (singulier)","ont été"]],
+["L'entreprise a décidé ------- son siège à Toronto.",["déménageant","de déménager","déménager","déménagé"]],
+["Mme Garcia est la candidate la plus ------- pour le poste.",["se qualifier (verbe)","qualifiée (adjectif)","qualificatif","diplôme / qualification (nom)"]],
+["Les clients peuvent payer ------- par carte bancaire ou par virement.",["ni","à la fois","soit","si (oui ou non)"]],
+["L'entrepôt se trouve ------- la gare et l'aéroport.",["parmi","entre","à travers","de l'autre côté de"]],
+["M. Kim sera absent du bureau ------- la fin de la semaine.",["jusqu'à","depuis","d'ici","dans un délai de"]],
+["La formation commencera ------- 9 h lundi.",["dans / en","le (un jour)","à (une heure)","d'ici"]],
+["Le rapport trimestriel contient ------- d'informations utiles sur nos concurrents.",["beaucoup (dénombrable)","quelques","beaucoup (indénombrable)","plusieurs"]],
+["Mme Patel, ------- l'équipe a gagné le prix de l'innovation, fera un discours.",["qui","dont","lequel","que"]],
+["Le prix des billets ------- inclus dans le forfait.",["sont","étaient","est","être"]],
+["Le directeur relit ------- chaque contrat avant sa signature.",["personnel (adjectif)","personnellement (adverbe)","personne (nom)","personnalité"]],
+["Le nombre de candidats ------- augmenté cette année.",["ont","a","sont","étaient"]],
+["Nous devrions éviter de ------- la même erreur.",["faire (to make)","faire","faire (forme -ing)","fait"]]];
+const LT=[
+["Où se tient la réunion marketing ?",["Dans la salle de conférence B.","À 14 h.","Oui, elle se tient."]],
+["Quand la nouvelle imprimante sera-t-elle livrée ?",["Au troisième étage.","Sans doute d'ici jeudi.","Elle imprime en couleur."]],
+["Qui est responsable du rapport budgétaire ?",["Il est à rendre la semaine prochaine.","C'est Mme Lopez qui s'en occupe.","Je le mettrai sur mon compte."]],
+["Pourquoi le vol a-t-il été retardé ?",["Porte douze.","Je vais prendre l'avion pour Boston.","À cause de la tempête de neige."]],
+["Voulez-vous que je vous envoie les fichiers ?",["Oui, ce serait super.","Ils sont dans le classeur.","Je l'ai envoyé hier."]],
+["Tu n'as pas encore fini la présentation ?",["C'était un joli cadeau.","J'ai presque fini.","Oui, la gare est proche."]],
+["Combien de temps faut-il pour aller à l'aéroport ?",["En taxi.","Environ quarante minutes.","C'est une longue piste."]],
+["On commande à manger ou on sort ?",["Oui, on devrait.","Mangeons au café en bas.","J'ai commandé le papier."]],
+["La photocopieuse n'a encore plus de papier.",["Je vais en chercher à la réserve.","Il n'est pas au bureau.","C'est une bonne copie."]],
+["Tu sais où je peux trouver le contrat ?",["Oui, je le connais.","Je crois que Sam l'a.","Le sous-traitant est en retard."]],
+["Quel hôtel as-tu réservé pour la conférence ?",["Celui près du centre des congrès.","J'ai lu ce livre.","Lundi prochain."]],
+["Tu peux m'aider à déplacer ces cartons ?",["J'ai déménagé l'an dernier.","Bien sûr, où vont-ils ?","Ils sont en carton."]],
+["Tu consultes tes e-mails tous les combien ?",["Au bureau de poste.","Oui, je l'ai vérifié.","Plusieurs fois par jour."]],
+["M. Brown ne vient pas à la réunion ?",["Il est malade aujourd'hui.","La salle est peinte en marron.","Oui, à la réunion."]],
+["Revoyons la proposition demain matin.",["C'était une belle vue.","J'ai un appel à 9 h. Et 10 h ?","Demain, c'était bien."]]];
+const LEX=[
+["Connecteurs",[
+["although / even though","bien que, même si","Although it rained, we went out."],
+["though","pourtant ; bien que",""],
+["despite / in spite of","malgré (+ nom ou -ing)","Despite the rain…"],
+["because","parce que (+ phrase)","because it rained"],
+["because of / due to / owing to","à cause de, en raison de (+ nom)","due to the delay"],
+["since","depuis ; puisque","Since you're here, help me."],
+["as","comme ; puisque ; pendant que",""],
+["so","donc, alors",""],
+["so that / in order to","pour que / afin de","in order to save time"],
+["therefore / thus","par conséquent, donc",""],
+["consequently / as a result","en conséquence",""],
+["however","cependant, toutefois","However, sales fell."],
+["nevertheless / nonetheless","néanmoins",""],
+["whereas / while","alors que (opposition)","He likes tea, whereas I like coffee."],
+["while","pendant que",""],
+["unless","à moins que, sauf si","unless you call"],
+["provided that / as long as","à condition que, tant que",""],
+["in case","au cas où",""],
+["whether","si (oui ou non)","I don't know whether he'll come."],
+["otherwise","sinon, autrement",""],
+["moreover / furthermore / in addition","de plus, en outre",""],
+["also / as well / too","aussi",""],
+["besides","en plus ; à part",""],
+["instead / instead of","plutôt / au lieu de",""],
+["rather than","plutôt que",""],
+["such as","tel que, comme (exemple)",""],
+["for example / for instance","par exemple",""],
+["in fact / actually","en fait",""],
+["indeed","en effet",""],
+["eventually / finally","finalement",""],
+["meanwhile","pendant ce temps",""],
+["once","une fois que",""],
+["as soon as","dès que",""],
+["until","jusqu'à ce que",""],
+["before / after","avant / après",""],
+["either … or","soit … soit",""],
+["neither … nor","ni … ni",""],
+["both … and","à la fois … et",""],
+["not only … but also","non seulement … mais aussi",""],
+["as well as","ainsi que",""],
+["regarding / concerning","concernant, au sujet de",""],
+["according to","selon, d'après",""],
+["thanks to","grâce à",""]]],
+["Prépositions et petits mots",[
+["at","à (heure, lieu précis)","at 9 A.M., at the office"],
+["on","sur ; le (jour, date)","on Monday, on May 5"],
+["in","dans ; en (mois, année)","in May, in 2026"],
+["by","par ; d'ici, au plus tard","by Friday"],
+["until / till","jusqu'à","until Friday"],
+["for","pour ; pendant (durée)","for three years"],
+["during","pendant (au cours de)","during the meeting"],
+["within","dans un délai de, à l'intérieur de","within two days"],
+["throughout","tout au long de",""],
+["upon","dès, à (+ nom)","upon arrival"],
+["among","parmi",""],
+["between","entre (deux)",""],
+["across","de l'autre côté de, à travers",""],
+["through","à travers ; grâce à",""],
+["beyond","au-delà de",""],
+["toward(s)","vers, envers",""],
+["against","contre",""],
+["without","sans",""],
+["except","sauf",""],
+["prior to","avant",""],
+["ahead of","en avance sur, avant",""],
+["behind","derrière ; en retard sur",""],
+["next to / beside","à côté de",""],
+["nearly / almost","presque",""],
+["already","déjà",""],
+["yet","encore (négatif) ; déjà (question)","not yet"],
+["still","encore, toujours",""],
+["ever / never","déjà (jamais) / jamais",""],
+["recently / lately","récemment",""],
+["currently","actuellement",""],
+["soon / shortly","bientôt",""],
+["hardly","à peine, presque pas",""],
+["each / every","chaque",""],
+["whose","dont, à qui",""],
+["whom","que, à qui (personne)",""]]],
+["Vocabulaire pro du TOEIC",[
+["invoice / bill","facture",""],["receipt","reçu ; réception",""],["refund","remboursement / rembourser",""],
+["discount","remise, réduction",""],["quote / estimate","devis / estimation",""],["warranty","garantie",""],
+["shipment / delivery","envoi / livraison",""],["supplier / vendor","fournisseur",""],["inventory / stock","stock, inventaire",""],
+["out of stock","en rupture de stock",""],["merchandise / goods","marchandise",""],["customer / client","client",""],
+["revenue","chiffre d'affaires",""],["profit","bénéfice",""],["expense","dépense",""],
+["budget","budget",""],["quarterly / annual","trimestriel / annuel",""],["shareholder","actionnaire",""],
+["board (of directors)","conseil d'administration",""],["headquarters","siège social",""],["branch","agence, succursale",""],
+["merger","fusion",""],["agreement / contract","accord / contrat",""],["negotiate","négocier",""],
+["hire / recruit","embaucher, recruter",""],["applicant / candidate","candidat",""],["position / opening","poste / poste à pourvoir",""],
+["résumé","CV",""],["supervisor / manager","responsable",""],["staff / employees","personnel",""],
+["colleague / coworker","collègue",""],["promotion","promotion (poste)",""],["salary / wage","salaire",""],
+["deadline","date limite",""],["schedule","planning ; programmer",""],["appointment","rendez-vous",""],
+["postpone / put off","reporter",""],["cancel / call off","annuler",""],["delay","retard / retarder",""],
+["attendee / participant","participant",""],["registration","inscription",""],["venue","lieu (d'un événement)",""],
+["itinerary","itinéraire, programme de voyage",""],["launch","lancer / lancement",""],["advertisement / ad","publicité",""],
+["survey","enquête, sondage",""],["feedback","retour, avis",""],["in charge of","responsable de",""],
+["out of order","en panne",""],["fill out / fill in","remplir (un formulaire)",""],["set up","installer, organiser",""],
+["look into","examiner, étudier",""],["turn down","refuser",""],["carry out","réaliser, effectuer",""],
+["follow up","faire le suivi, relancer",""],["on time / in time","à l'heure / à temps",""],["upcoming","à venir, prochain",""]]],
+["Faux amis (pièges)",[
+["actually","en fait (pas « actuellement »)",""],["currently","actuellement",""],
+["eventually","finalement (pas « éventuellement »)",""],["possibly","éventuellement",""],
+["attend","assister à (pas « attendre »)",""],["wait for","attendre",""],
+["assist","aider (pas « assister à »)",""],["library","bibliothèque (pas « librairie »)",""],
+["bookstore","librairie",""],["sensible","raisonnable (pas « sensible »)",""],
+["sensitive","sensible",""],["affair","affaire publique, liaison (pas « une affaire » commerciale)",""],
+["deal / business","affaire (commerciale)",""],["agenda","ordre du jour (pas « agenda »)",""],
+["diary / planner","agenda",""],["formation","formation (géologie, militaire) ; la formation pro = training",""],
+["prevent","empêcher (pas « prévenir »)",""],["warn","prévenir, avertir",""],
+["control","maîtriser, diriger (souvent pas « contrôler »)",""],["check / inspect","contrôler, vérifier",""],
+["résumé","CV (pas « résumé »)",""],["summary","résumé",""],
+["charge","faire payer, facturer",""],["commodity","matière première (pas « commodité »)",""],
+["achieve","réussir, atteindre (pas « achever »)",""],["complete / finish","achever",""]]]];
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const blankify=s=>esc(s).replace(/(\.{4,}|-{4,})/,'<span class="blank" aria-label="trou"></span>');
@@ -298,28 +515,47 @@ let store={answered:0,correct:0,wrong:[]};
 try{const s=JSON.parse(localStorage.getItem('toeicPrep')||'null');if(s)store=Object.assign(store,s)}catch(e){}
 const save=()=>{try{localStorage.setItem('toeicPrep',JSON.stringify(store))}catch(e){}};
 
-const gItems=G.map((g,i)=>{const o=shuffle(g[1]);return{id:'g'+i,kind:'g',q:g[0],o,a:o.indexOf(g[1][g[2]]),tag:g[3],ex:g[4]}});
-const lItems=L.map((l,i)=>({id:'l'+i,kind:'l',q:l[0],o:l[1],a:l[2],tag:'Part 2',ex:l[3]}));
-let vTests=[],vMap={};
-const byId=id=>id[0]==='g'?gItems[+id.slice(1)]:id[0]==='l'?lItems[+id.slice(1)]:vMap[id];
+const X=Object.assign({G:[],L:[],T:[],S:[],R:[]},window.EXTRA||{});
+const ALL={};
+const reg=it=>(ALL[it.id]=it);
+const mix=(base,o,ot,a)=>{const ix=shuffle(o.map((_,k)=>k));base.o=ix.map(k=>o[k]);base.ot=ot?ix.map(k=>ot[k]):null;base.a=ix.indexOf(a);return reg(base)};
 
-const NAMES={g:'Grammaire express',v:'Vocabulaire du PDF',x:'Examen blanc Part 5',l:'Écoute Part 2',e:'Mes erreurs'};
+const gItems=G.map((g,i)=>mix({id:'g'+i,kind:'g',q:g[0],tag:g[3],ex:g[4],tr:GT[i][0]},g[1],GT[i][1],g[2]))
+  .concat(X.G.map((g,j)=>mix({id:'g'+(G.length+j),kind:'g',q:g[0],tag:g[3],ex:g[4],tr:g[5]},g[1],g[6],g[2])));
+const lItems=L.map((l,i)=>mix({id:'l'+i,kind:'l',q:l[0],tag:'Part 2',ex:l[3],tr:LT[i][0]},l[1],LT[i][1],l[2]))
+  .concat(X.L.map((l,j)=>mix({id:'l'+(L.length+j),kind:'l',q:l[0],tag:'Part 2',ex:l[3],tr:l[4]},l[1],l[5],l[2])));
+const tGroups=X.T.map((t,g)=>t.qs.map((q,k)=>mix({id:'t'+g+'-'+k,kind:'t',grp:g,n:k+1,q:q[0],qfr:q[3],ex:q[4],tag:t.type,lines:t.lines,fr:t.fr},q[1],null,q[2])));
+const sGroups=X.S.map((s,g)=>s.qs.map((q,k)=>mix({id:'s'+g+'-'+k,kind:'s',grp:g,gap:k+1,q:'',ex:q[2],tag:s.title,doc:s.text,docfr:s.fr},q[0],q[3],q[1])));
+const rGroups=X.R.map((r,g)=>r.qs.map((q,k)=>mix({id:'r'+g+'-'+k,kind:'r',grp:g,q:q[0],qfr:q[3],ex:q[4],tag:r.title,doc:r.text,docfr:r.fr},q[1],null,q[2])));
+let vTests=[],vItems=[];
+const CATS=[...new Set(gItems.map(x=>x.tag))].sort((a,b)=>a.localeCompare(b,'fr'));
+$('#gcat').insertAdjacentHTML('beforeend',CATS.map(c=>`<option value="${esc(c)}">${esc(c)} (${gItems.filter(x=>x.tag===c).length} questions)</option>`).join(''));
+$('#bank').textContent=(gItems.length+lItems.length+tGroups.flat().length+sGroups.flat().length+rGroups.flat().length+1000).toLocaleString('fr-FR');
+
+const NAMES={g:'Grammaire',v:'Vocabulaire du PDF',l:'Écoute Part 2',t:'Écoute Parts 3-4',s:'Part 6 · Textes à compléter',r:'Part 7 · Lecture',x:'Examen blanc Part 5',m:'Mini-TOEIC',e:'Mes erreurs'};
+const PART={g:'Part 5',v:'Part 5',l:'Part 2',t:'Parts 3-4',s:'Part 6',r:'Part 7'};
 let S=null,timerId=null;
+const isMock=()=>S&&(S.mode==='x'||S.mode==='m');
 
 function start(mode,items){
-  clearInterval(timerId);
+  clearInterval(timerId);try{speechSynthesis.cancel()}catch(e){}
   S={mode,items,i:0,ans:[],done:false,end:mode==='x'?Date.now()+items.length*20000:0};
   document.querySelectorAll('.mode').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===mode));
-  $('#vpick').hidden=mode!=='v';
+  $('#vpick').hidden=mode!=='v';$('#gpick').hidden=mode!=='g';
   if(mode==='x')timerId=setInterval(tick,1000);
   render();
 }
+const groups=(gs,n)=>shuffle(gs).slice(0,n).flat();
 function pick(mode){
-  if(mode==='g')start('g',gItems.slice());
-  else if(mode==='l')start('l',lItems.slice());
-  else if(mode==='v'){const t=$('#theme').value;start('v',t==='r'?shuffle(Object.values(vMap)).slice(0,10):vTests[+t].slice())}
-  else if(mode==='x')start('x',shuffle(shuffle(gItems).slice(0,18).concat(shuffle(Object.values(vMap)).slice(0,12))));
-  else if(mode==='e')start('e',shuffle(store.wrong.map(byId).filter(Boolean)));
+  if(mode==='g'){const c=$('#gcat').value;start('g',c==='r'?shuffle(gItems).slice(0,20):shuffle(gItems.filter(x=>x.tag===c)))}
+  else if(mode==='v'){const t=$('#theme').value;start('v',t==='r'?shuffle(vItems).slice(0,10):vTests[+t].slice())}
+  else if(mode==='l')start('l',shuffle(lItems).slice(0,15));
+  else if(mode==='t')start('t',groups(tGroups,4));
+  else if(mode==='s')start('s',groups(sGroups,2));
+  else if(mode==='r')start('r',groups(rGroups,3));
+  else if(mode==='x')start('x',shuffle(shuffle(gItems).slice(0,18).concat(shuffle(vItems).slice(0,12))));
+  else if(mode==='m')start('m',shuffle(lItems).slice(0,6).concat(groups(tGroups,2),shuffle(shuffle(gItems).slice(0,8).concat(shuffle(vItems).slice(0,4))),groups(sGroups,1),groups(rGroups,2)));
+  else if(mode==='e')start('e',shuffle(store.wrong.map(id=>ALL[id]).filter(Boolean)));
 }
 function tick(){
   if(!S||S.mode!=='x'||S.done)return clearInterval(timerId);
@@ -327,14 +563,19 @@ function tick(){
   if(t)t.textContent=Math.floor(left/60000)+':'+String(Math.floor(left/1000)%60).padStart(2,'0');
   if(left<=0){S.done=true;clearInterval(timerId);render()}
 }
+function voices(){
+  const vs=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang));
+  const f=re=>vs.find(v=>re.test(v.name));
+  const us=vs.find(v=>/US/i.test(v.lang))||vs[0],gb=vs.find(v=>/GB|AU|IE/i.test(v.lang))||us;
+  return{M:f(/Daniel|Alex|Fred|Aaron|Arthur|Guy|David|Male|Rishi|Tom/i)||gb,W:f(/Samantha|Karen|Moira|Tessa|Victoria|Zira|Female|Susan|Serena|Aria|Jenny/i)||us,N:us};
+}
 function speak(it){
   try{
-    const sy=window.speechSynthesis;sy.cancel();
-    const vs=sy.getVoices().filter(v=>/^en/i.test(v.lang));
-    const v1=vs.find(v=>/US/i.test(v.lang))||vs[0],v2=vs.find(v=>/GB|AU/i.test(v.lang))||v1;
-    const say=(t,v)=>{const u=new SpeechSynthesisUtterance(t);u.lang='en-US';if(v)u.voice=v;u.rate=.92;sy.speak(u)};
-    say(it.q,v1);it.o.forEach((o,k)=>say('ABC'[k]+'. '+o,v2));
-  }catch(e){const n=$('#sp');if(n)n.textContent="Ton navigateur ne lit pas l'audio : clique sur Voir le texte."}
+    const sy=window.speechSynthesis;sy.cancel();const V=voices();
+    const say=(t,v)=>{const u=new SpeechSynthesisUtterance(t);u.lang=v&&v.lang||'en-US';if(v)u.voice=v;u.rate=.9;sy.speak(u)};
+    if(it.kind==='t')it.lines.forEach(l=>say(l[1],V[l[0]]));
+    else{say(it.q,V.W);it.o.forEach((o,k)=>say('ABC'[k]+'. '+o,V.M))}
+  }catch(e){const n=$('#sp');if(n)n.textContent="Ton navigateur ne lit pas l'audio : utilise Voir le texte."}
 }
 function answer(k){
   const it=S.items[S.i];if(S.ans[S.i]!=null)return;
@@ -343,54 +584,91 @@ function answer(k){
   if(!ok&&!store.wrong.includes(it.id))store.wrong.push(it.id);
   if(ok&&S.mode==='e')store.wrong=store.wrong.filter(x=>x!==it.id);
   save();
-  if(S.mode==='x'){setTimeout(next,220)}
+  if(isMock())setTimeout(next,220);
   render();
 }
-function next(){S.i++;if(S.i>=S.items.length)S.done=true;if(S.done)clearInterval(timerId);render();const c=$('#card');if(c&&c.getBoundingClientRect().top<0)c.scrollIntoView({block:'start'})}
-
+function next(){
+  const prev=S.items[S.i];S.i++;
+  if(S.i>=S.items.length)S.done=true;
+  if(S.done)clearInterval(timerId);
+  const cur=S.items[S.i];if(!cur||!prev||cur.kind!=='t'||cur.grp!==prev.grp){try{speechSynthesis.cancel()}catch(e){}}
+  render();const c=$('#card');if(c&&c.getBoundingClientRect().top<0)c.scrollIntoView({block:'start'});
+}
 function explain(it){
   if(it.kind==='v'){const w=it.o[it.a];const i=it.f.toLowerCase().indexOf(w.toLowerCase());
     return i<0?esc(it.f):esc(it.f.slice(0,i))+'<span class="hit">'+esc(it.f.slice(i,i+w.length))+'</span>'+esc(it.f.slice(i+w.length))}
   return it.ex;
 }
+const WHO={M:'Homme',W:'Femme',N:''};
+const transcript=(it,fr)=>it.lines.map((l,i)=>`<p>${WHO[l[0]]?'<b>'+WHO[l[0]]+' :</b> ':''}${esc(l[1])}${fr&&it.fr[i]?'<br><span class="fr">'+esc(it.fr[i])+'</span>':''}</p>`).join('');
+const docHtml=it=>{let h=esc(it.doc);if(it.kind==='s')h=h.replace(/\[(\d)\]/g,(m,n)=>+n===it.gap?`<span class="gap cur">(${n}) ______</span>`:`<span class="gap">(${n})</span>`);return `<div class="doc">${h}</div>`};
+const insertion=it=>it.kind==='s'&&it.o.some(o=>o.length>30);
+
 function render(){
   const c=$('#card');
   if(!S||!S.items.length){
-    c.innerHTML=S&&S.mode==='e'?'<h2>Aucune erreur à revoir</h2><p>Tes questions ratées arrivent ici automatiquement. Fais une série de Grammaire express ou un Examen blanc, puis reviens.</p>':'<p>Chargement…</p>';
+    c.innerHTML=S&&S.mode==='e'?'<h2>Aucune erreur à revoir</h2><p>Tes questions ratées arrivent ici automatiquement. Fais une série, puis reviens.</p>':'<p>Chargement…</p>';
     grid();stats();return;
   }
   if(S.done)return results();
-  const it=S.items[S.i],a=S.ans[S.i],shown=a!=null,mock=S.mode==='x';
-  const head=`<div class="meta"><span>${NAMES[S.mode]}${it.tag?' · '+esc(it.tag):''}${it.kind==='v'&&it.theme?' · '+esc(it.theme):''}</span><span>Question ${S.i+1} / ${S.items.length}${mock?' · <span class="timer" id="tm">10:00</span>':''}</span></div>`;
+  const it=S.items[S.i],a=S.ans[S.i],shown=a!=null,mock=isMock(),open=shown&&!mock;
+  const head=`<div class="meta"><span>${NAMES[S.mode]}${(S.mode==='m'||S.mode==='e')&&PART[it.kind]!==it.tag?' · '+PART[it.kind]:''}${it.tag?' · '+esc(it.tag):''}${it.kind==='v'&&it.theme?' · '+esc(it.theme):''}</span><span>Question ${S.i+1} / ${S.items.length}${S.mode==='x'?' · <span class="timer" id="tm">10:00</span>':''}</span></div>`+(S.i>0||shown?'<button class="lnk" id="restart">Recommencer cette série à zéro</button>':'');
   let body;
   if(it.kind==='l'){
-    body=`<p class="note">Écoute la question puis les 3 réponses (A, B, C), comme le jour du test. Elles ne sont pas écrites.</p>
-    <div class="row" style="margin:0 0 18px"><button class="btn" id="spk">Écouter</button><button class="btn ghost" id="txt">${shown?'Texte affiché':'Voir le texte'}</button><span class="note" id="sp"></span></div>
-    <p class="q" id="lq" ${shown?'':'hidden'}>${esc(it.q)}</p>`;
+    body=`<p class="note">Écoute la question puis les 3 réponses (A, B, C). Le jour du test, elles ne sont pas écrites.</p>
+    <div class="row" style="margin:0 0 18px"><button class="btn" id="spk">Écouter</button>${mock?'':`<button class="btn ghost" id="txt">${shown?'Texte affiché':'Voir le texte'}</button>`}<span class="note" id="sp"></span></div>
+    <p class="q" id="lq" ${open?'':'hidden'}>${esc(it.q)}</p>`;
+  }else if(it.kind==='t'){
+    body=`<div class="audio"><div class="row" style="margin:0"><button class="btn" id="spk">Écouter ${it.tag==='Conversation'?'la conversation':"l'enregistrement"}</button>${mock?'':`<button class="btn ghost" id="txt">Voir le texte</button>`}<span class="note" id="sp"></span></div>
+    <div id="trans" class="trans" ${open?'':'hidden'}>${transcript(it,open)}</div></div>
+    <p class="note" style="margin-top:14px">Question ${it.n} sur 3 pour cet enregistrement. Lis-la avant d'écouter, comme le jour J.</p>
+    <p class="q">${esc(it.q)}</p>${mock?'':`<p class="qfr" id="qfr" ${open?'':'hidden'}>${esc(it.qfr)}</p>`}`;
+  }else if(it.kind==='s'){
+    body=docHtml(it)+`<p class="q">${insertion(it)?'Trou ('+it.gap+') : quelle phrase va dans le texte ?':'Trou ('+it.gap+') : quel mot complète le texte ?'}</p>`;
+  }else if(it.kind==='r'){
+    body=docHtml(it)+`<p class="q">${esc(it.q)}</p>${mock?'':`<p class="qfr" id="qfr" ${open?'':'hidden'}>${esc(it.qfr)}</p>`}`;
   }else body=`<p class="q">${blankify(it.q)}</p>`;
   const opts=it.o.map((o,k)=>{
     let cl='opt';if(shown){if(mock)cl+=k===a?' pick':'';else cl+=k===it.a?' good':k===a?' bad':''}
-    const label=it.kind==='l'&&!shown?'<span class="t lt" hidden>'+esc(o)+'</span><span class="t ph">Réponse '+'ABC'[k]+'</span>':'<span class="t">'+esc(o)+'</span>';
+    const trn=open&&it.ot?'<span class="tr">'+esc(it.ot[k])+'</span>':'';
+    const label=(it.kind==='l'&&!open?'<span class="t lt" hidden>'+esc(o)+'</span><span class="t ph">Réponse '+'ABC'[k]+'</span>':'<span class="t">'+esc(o)+'</span>')+trn;
     return `<button class="${cl}" data-k="${k}" ${shown?'disabled':''}><span class="bub">${'ABCD'[k]}</span>${label}</button>`}).join('');
   let fb='';
-  if(shown&&!mock){const ok=a===it.a;
-    fb=`<div class="fb ${ok?'ok':''}"><b>${ok?'Bonne réponse':'Raté : la réponse était ('+'abcd'[it.a]+') '+esc(it.o[it.a])}</b>${explain(it)}</div>
+  if(open){const ok=a===it.a;
+    const frLine=it.tr&&it.ot?'<p class="trs">En français : '+esc(it.tr).replace('-------','<strong>'+esc(it.ot[it.a].split(' / ')[0].replace(/\s*\(.*?\)/g,''))+'</strong>')+'</p>':'';
+    const docFr=it.docfr?`<details class="dfr"><summary>Voir la traduction du texte</summary><div class="doc">${esc(it.docfr)}</div></details>`:'';
+    fb=`<div class="fb ${ok?'ok':''}"><b>${ok?'Bonne réponse':'Raté : la réponse était ('+'abcd'[it.a]+') '+esc(it.o[it.a])+(it.ot?' = '+esc(it.ot[it.a]):'')}</b>${explain(it)}${frLine}</div>${docFr}
     <div class="row"><button class="btn" id="nx">${S.i+1<S.items.length?'Question suivante':'Voir mon score'}</button><span class="note">ou touche Entrée</span></div>`}
-  if(mock)fb=`<div class="row"><button class="btn ghost" id="skip">Passer</button><span class="note">Pas de correction avant la fin, comme le jour J. Touches 1 à 4 pour répondre.</span></div>`;
+  if(mock)fb=`<div class="row"><button class="btn ghost" id="skip">Passer</button><span class="note">Pas de correction avant la fin, comme le jour J.</span></div>`;
+  else if(!shown&&(it.kind==='t'||it.kind==='r'))fb=`<div class="row"><button class="btn ghost" id="trq">Traduire la question</button></div>`;
   c.innerHTML=head+body+`<div class="opts">${opts}</div>`+fb;
   c.querySelectorAll('.opt').forEach(b=>b.onclick=()=>answer(+b.dataset.k));
   const nx=$('#nx');if(nx){nx.onclick=next;nx.focus({preventScroll:true})}
+  const rs=$('#restart');if(rs)rs.onclick=()=>pick(S.mode);
   const sk=$('#skip');if(sk)sk.onclick=()=>{S.ans[S.i]=-1;next()};
   const spk=$('#spk');if(spk)spk.onclick=()=>speak(it);
-  const tx=$('#txt');if(tx)tx.onclick=()=>{$('#lq').hidden=false;c.querySelectorAll('.lt').forEach(e=>e.hidden=false);c.querySelectorAll('.ph').forEach(e=>e.hidden=true)};
-  grid();stats();if(mock)tick();
+  const trq=$('#trq');if(trq)trq.onclick=()=>{const q=$('#qfr');if(q)q.hidden=false;trq.remove()};
+  const tx=$('#txt');if(tx)tx.onclick=()=>{
+    if(it.kind==='t'){$('#trans').hidden=false;return}
+    $('#lq').hidden=false;c.querySelectorAll('.lt').forEach(e=>e.hidden=false);c.querySelectorAll('.ph').forEach(e=>e.hidden=true)};
+  grid();stats();if(S.mode==='x')tick();
+}
+function label(it){
+  if(it.kind==='s')return esc(it.tag)+' · trou ('+it.gap+')';
+  if(it.kind==='t'||it.kind==='r')return '['+esc(it.tag)+'] '+esc(it.q);
+  if(it.kind==='l')return esc(it.q);
+  return blankify(it.q);
 }
 function results(){
+  try{speechSynthesis.cancel()}catch(e){}
   const n=S.items.length,good=S.items.filter((it,i)=>S.ans[i]===it.a).length,pc=Math.round(good*100/n);
   const msg=pc>=80?'Excellent, tu maîtrises.':pc>=60?'Bien. Revois tes erreurs et tu gagnes encore des points.':pc>=40?'Correct pour un début. Les fiches et Mes erreurs vont te faire progresser vite.':"Pas grave : c'est en ratant ici que tu ne rateras pas vendredi. Lis les explications puis refais Mes erreurs.";
+  let parts='';
+  if(S.mode==='m'){const by={};S.items.forEach((it,i)=>{const p=PART[it.kind];by[p]=by[p]||[0,0];by[p][1]++;if(S.ans[i]===it.a)by[p][0]++});
+    parts='<div class="parts">'+Object.entries(by).map(([p,[g,t]])=>`<div><span>${p}</span><strong>${g} / ${t}</strong></div>`).join('')+'</div>'}
   const list=S.items.map((it,i)=>{const a=S.ans[i],ok=a===it.a;
-    return `<li class="${ok?'k':''}"><strong>${i+1}.</strong> ${it.kind==='l'?esc(it.q):blankify(it.q)}<br>${ok?'Bonne réponse':'Ta réponse : '+(a==null||a<0?'aucune':esc(it.o[a]))+' · Bonne réponse : <strong>'+esc(it.o[it.a])+'</strong>'}${S.mode==='x'&&!ok?'<br><span class="note">'+(it.kind==='v'?explain(it):it.ex)+'</span>':''}</li>`}).join('');
-  $('#card').innerHTML=`<div class="meta"><span>${NAMES[S.mode]} terminé</span></div><div class="big">${good} / ${n}</div><p style="margin-top:10px"><strong>${pc} %</strong> · ${msg}</p>
+    return `<li class="${ok?'k':''}"><strong>${i+1}.</strong> ${label(it)}<br>${ok?'Bonne réponse':'Ta réponse : '+(a==null||a<0?'aucune':esc(it.o[a]))+' · Bonne réponse : <strong>'+esc(it.o[it.a])+'</strong>'}${it.ot&&!ok?' ('+esc(it.ot[it.a])+')':''}${it.tr?'<br><span class="note">'+esc(it.tr)+'</span>':''}${it.qfr?'<br><span class="note">'+esc(it.qfr)+'</span>':''}${isMock()&&!ok?'<br><span class="note">'+explain(it)+'</span>':''}</li>`}).join('');
+  $('#card').innerHTML=`<div class="meta"><span>${NAMES[S.mode]} terminé</span></div><div class="big">${good} / ${n}</div><p style="margin-top:10px"><strong>${pc} %</strong> · ${msg}</p>${parts}
   <div class="row"><button class="btn" id="again">Nouvelle série</button><button class="btn ghost" id="toerr">Revoir mes erreurs (${store.wrong.length})</button></div><ul class="rev">${list}</ul>`;
   $('#again').onclick=()=>pick(S.mode);$('#toerr').onclick=()=>pick('e');
   grid();stats();
@@ -398,24 +676,30 @@ function results(){
 function grid(){
   if(!S){$('#grid').innerHTML='';return}
   $('#grid').innerHTML=S.items.map((it,i)=>{const a=S.ans[i];let cl='cell';
-    if(i===S.i&&!S.done)cl+=' cur';if(a!=null&&a>=0){cl+=S.mode==='x'&&!S.done?' ans':a===it.a?' g':' b'}
+    if(i===S.i&&!S.done)cl+=' cur';if(a!=null&&a>=0){cl+=isMock()&&!S.done?' ans':a===it.a?' g':' b'}
     return `<div class="${cl}" title="Question ${i+1}"><span>${i+1}</span><i class="dot"></i></div>`}).join('');
 }
 function stats(){
   const pc=store.answered?Math.round(store.correct*100/store.answered):0;
   $('#stats').innerHTML=`<div><span>Questions faites</span><strong>${store.answered}</strong></div><div><span>Réussite globale</span><strong>${pc} %</strong></div><div><span>Erreurs à revoir</span><strong>${store.wrong.length}</strong></div>
-  <button class="btn ghost" id="rst" style="margin-top:10px;width:100%">Remettre à zéro</button>`;
-  $('#rst').onclick=e=>{if(e.target.dataset.c){store={answered:0,correct:0,wrong:[]};save();stats()}else{e.target.dataset.c=1;e.target.textContent='Cliquer encore pour confirmer'}};
+  <button class="btn ghost rz" id="rst-s" data-t="Recommencer la série en cours">Recommencer la série en cours</button>
+  <button class="btn ghost rz" id="rst-e" data-t="Vider Mes erreurs">Vider Mes erreurs</button>
+  <button class="btn ghost rz" id="rst-a" data-t="Tout remettre à zéro">Tout remettre à zéro</button>
+  <p class="note" id="rst-msg" style="margin:8px 0 0"></p>`;
+  const arm=(id,msg,fn)=>{const b=$(id);b.onclick=()=>{if(b.dataset.c){fn();stats();$('#rst-msg').textContent=msg}else{document.querySelectorAll('.rz').forEach(x=>{delete x.dataset.c;x.textContent=x.dataset.t});b.dataset.c=1;b.textContent='Appuie encore pour confirmer'}}};
+  arm('#rst-s','Série recommencée.',()=>{if(S)pick(S.mode)});
+  arm('#rst-e','Liste d\'erreurs vidée.',()=>{store.wrong=[];save();if(S&&S.mode==='e')pick('e')});
+  arm('#rst-a','Tout est remis à zéro.',()=>{store={answered:0,correct:0,wrong:[]};save();if(S)pick(S.mode==='e'?'g':S.mode)});
 }
 
 document.querySelectorAll('.mode').forEach(b=>b.onclick=()=>pick(b.dataset.m));
-$('#vgo').onclick=()=>pick('v');
-$('#theme').onchange=()=>pick('v');
+$('#vgo').onclick=()=>pick('v');$('#theme').onchange=()=>pick('v');
+$('#ggo').onclick=()=>pick('g');$('#gcat').onchange=()=>pick('g');
 document.addEventListener('keydown',e=>{
-  if(!S||S.done||!$('#v-entrainement').classList.contains('on')||/SELECT|INPUT/.test(e.target.tagName))return;
+  if(!S||S.done||!$('#v-entrainement').classList.contains('on')||/SELECT|INPUT|SUMMARY/.test(e.target.tagName))return;
   const k='1234abcd'.indexOf(e.key.toLowerCase());
   if(k>=0&&S.ans[S.i]==null){const v=k%4;if(v<S.items[S.i].o.length)answer(v)}
-  else if(e.key==='Enter'&&S.ans[S.i]!=null&&S.mode!=='x'&&e.target.id!=='nx'){e.preventDefault();next()}
+  else if(e.key==='Enter'&&S.ans[S.i]!=null&&!isMock()&&e.target.id!=='nx'){e.preventDefault();next()}
 });
 
 $('#fiches').innerHTML=FICHES.map(f=>`<div class="box"><h3>${f[0]}</h3><ul>${f[1].map(x=>'<li>'+x+'</li>').join('')}</ul></div>`).join('');
@@ -423,22 +707,29 @@ const now=new Date(),today=now.getFullYear()+'-'+String(now.getMonth()+1).padSta
 $('#days').innerHTML=DAYS.map(d=>`<div class="day ${d[0]===today?'today':''}"><b>${d[1]}${d[0]===today?'<br><span class="note">aujourd\'hui</span>':''}</b><ul>${d[2].map(x=>'<li>'+x+'</li>').join('')}</ul></div>`).join('');
 const dd=Math.round((new Date(2026,11,4)-new Date(now.getFullYear(),now.getMonth(),now.getDate()))/864e5);
 $('#jx').textContent=dd>0?'J-'+dd:dd===0?'Jour J':'Fini';
-$('#jt').textContent=dd>0?'avant le TOEIC, vendredi 4\u00a0décembre':dd===0?"C'est aujourd'hui : bonne chance !":'Le TOEIC est passé, bravo pour la prépa';
+$('#jt').textContent=dd>0?'avant le TOEIC, vendredi 4 décembre':dd===0?"C'est aujourd'hui : bonne chance !":'Le TOEIC est passé, bravo pour la prépa';
 
-const VIEWS=['entrainement','regles','strategies','fiches','plan'];
+const lexRender=()=>{const f=($('#lq2').value||'').trim().toLowerCase();let n=0;
+  $('#lex').innerHTML=LEX.map(([t,rows])=>{const r=rows.filter(x=>!f||(x[0]+' '+x[1]).toLowerCase().includes(f));n+=r.length;
+    return r.length?`<div><h3>${esc(t)}</h3><div class="scroll"><table><thead><tr><th>Anglais</th><th>Français</th></tr></thead><tbody>${r.map(x=>`<tr><td>${esc(x[0])}</td><td>${esc(x[1])}${x[2]?'<br><span class="note"><em>'+esc(x[2])+'</em></span>':''}</td></tr>`).join('')}</tbody></table></div></div>`:''}).join('');
+  $('#lcount').textContent=f?n+' résultat'+(n>1?'s':''):LEX.reduce((a,x)=>a+x[1].length,0)+' mots et expressions';};
+$('#lq2').addEventListener('input',lexRender);lexRender();
+const VIEWS=['entrainement','regles','strategies','fiches','lexique','plan'];
 function route(){const h=location.hash.slice(1),v=VIEWS.includes(h)?h:'entrainement';
   VIEWS.forEach(x=>$('#v-'+x).classList.toggle('on',x===v));
   document.querySelectorAll('nav a').forEach(a=>{if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   if(v!=='entrainement'){try{speechSynthesis.cancel()}catch(e){}}
 }
 window.addEventListener('hashchange',route);route();
+try{speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>{}}catch(e){}
 
-start('g',gItems.slice());
+pick('g');
 fetch('questions.json').then(r=>r.json()).then(d=>{
-  vTests=d.map(t=>t.qs.map((q,i)=>{const it={id:'v'+t.id+'-'+i,kind:'v',q:q.q,o:q.o,a:q.a,f:q.f,tag:'',theme:t.title};vMap[it.id]=it;return it}));
+  vTests=d.map(t=>t.qs.map((q,i)=>reg({id:'v'+t.id+'-'+i,kind:'v',q:q.q,o:q.o,a:q.a,f:q.f,tag:'',theme:t.title})));
+  vItems=vTests.flat();
   $('#theme').insertAdjacentHTML('beforeend',d.map((t,i)=>`<option value="${i}">${t.id}. ${esc(t.title)}</option>`).join(''));
   stats();
-}).catch(()=>{const n=document.createElement('p');n.className='note';n.textContent="Les questions du PDF n'ont pas pu se charger : la grammaire, l'écoute et les fiches restent disponibles.";$('#vpick').after(n)});
+}).catch(()=>{const n=document.createElement('p');n.className='note';n.textContent="Les questions du PDF n'ont pas pu se charger : les autres modes restent disponibles.";$('#vpick').after(n)});
 if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js').catch(()=>{})}
 }
 </script>
